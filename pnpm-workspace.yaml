@@ -8,5 +8,8 @@ ignoredBuiltDependencies:
 onlyBuiltDependencies:
   - '@prisma/client'
 
+# Don't install versions published less than 5 days ago (minutes), same cooldown as Dependabot.
+minimumReleaseAge: 7200
+
 packages:
   - .

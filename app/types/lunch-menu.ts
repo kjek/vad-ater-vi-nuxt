@@ -8,11 +8,14 @@ export interface Restaurant {
   name: string;
   weeklySpecials: WeeklySpecial[];
   homeUrl?: string;
+  /** General lunch price, e.g. "139 kr". Missing when the page doesn't state one. */
+  price?: string;
 }
 
 export interface WeekMenu {
   lunchWeek: LunchMenu[];
   weeklySpecials: WeeklySpecial[];
+  price?: string;
 }
 
 export interface WeeklySpecial {

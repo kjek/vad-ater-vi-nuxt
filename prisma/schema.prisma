@@ -12,6 +12,8 @@ model Restaurant {
   id               String            @id @default(cuid())
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
+  /// General lunch price stated on the restaurant's page, e.g. "139 kr"
+  price            String?
   menu             Menu[]
   weeklySpecial    WeeklySpecial[]
   restaurantConfig RestaurantConfig?

@@ -79,4 +79,13 @@ describe('fetchPage', () => {
     expect(result.browser).toBe(browser);
     expect(result.page).toBe(page);
   });
+
+  it('closes the browser and rethrows when the page cannot be loaded', async () => {
+    const close = vi.fn().mockResolvedValue(undefined);
+    launch.mockResolvedValue({ newPage, close });
+    goto.mockRejectedValue(new Error('net::ERR_NAME_NOT_RESOLVED'));
+
+    await expect(fetchPage('https://example.com/menu')).rejects.toThrow('ERR_NAME_NOT_RESOLVED');
+    expect(close).toHaveBeenCalledOnce();
+  });
 });

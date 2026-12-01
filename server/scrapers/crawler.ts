@@ -13,22 +13,28 @@ export async function fetchPage(url: string): Promise<CrawledPage> {
     headless: true,
   });
 
-  const page = await browser.newPage({
-    viewport: {
-      width: 1400,
-      height: 900,
-    },
-  });
+  try {
+    const page = await browser.newPage({
+      viewport: {
+        width: 1400,
+        height: 900,
+      },
+    });
 
-  await page.goto(url);
+    await page.goto(url);
 
-  await page.waitForTimeout(1000);
+    await page.waitForTimeout(1000);
 
-  return {
-    browser,
-    page,
-    url,
-    html: await page.content(),
-    visibleText: await page.locator('body').innerText(),
-  };
+    return {
+      browser,
+      page,
+      url,
+      html: await page.content(),
+      visibleText: await page.locator('body').innerText(),
+    };
+  } catch (error) {
+    // the caller only gets the browser on success, so close it here or it leaks
+    await browser.close().catch(() => undefined);
+    throw error;
+  }
 }

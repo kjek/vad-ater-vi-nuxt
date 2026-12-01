@@ -38,6 +38,7 @@ type RestaurantModel = {
   id: string;
   createdAt: Date;
   updatedAt: Date;
+  price: string | null;
 } & {
   menu: MenuModel[];
   weeklySpecial: WeeklySpecialModel[];
@@ -120,6 +121,7 @@ describe('convertRestaurant', () => {
       id: 'r1',
       createdAt: new Date(),
       updatedAt: new Date(),
+      price: '139 kr',
       restaurantConfig: {
         id: 'c1',
         restaurantId: 'r1',
@@ -178,6 +180,7 @@ describe('convertRestaurant', () => {
         { type: 'Meat', food: 'Steak' },
         { type: 'Fish', food: 'Salmon' },
       ],
+      price: '139 kr',
     });
 
     expect(sortLunch).toHaveBeenCalledOnce();
@@ -191,13 +194,15 @@ describe('convertRestaurant', () => {
       weeklySpecial: [],
       createdAt: new Date(),
       updatedAt: new Date(),
+      price: null,
     };
 
     const result = convertRestaurant(restaurantModel);
-    expect(result).toEqual({
+    expect(result).toStrictEqual({
       name: undefined,
       menu: [],
       weeklySpecials: [],
     });
+    expect(result).not.toHaveProperty('price');
   });
 });

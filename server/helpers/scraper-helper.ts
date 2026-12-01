@@ -11,7 +11,7 @@ export const scrapeNewData = async (restaurantId: string) => {
     if (isLunchMenus(menu)) {
       await updateRestaurantFood(restaurantId, menu);
     } else if (isWeekMenu(menu)) {
-      await updateRestaurantFood(restaurantId, menu.lunchWeek, menu.weeklySpecials);
+      await updateRestaurantFood(restaurantId, menu.lunchWeek, menu.weeklySpecials, menu.price);
     }
   }
 };

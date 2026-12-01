@@ -31,7 +31,8 @@ export const deleteMenuAndWeekly = async (restaurantId: string) => {
 export const updateRestaurantFood = async (
   restaurantId: string,
   menu: LunchMenu[],
-  weeklySpecials: WeeklySpecial[] = []
+  weeklySpecials: WeeklySpecial[] = [],
+  price?: string
 ) => {
   const restaurant = await prisma.restaurant.findUniqueOrThrow({
     where: {
@@ -54,6 +55,7 @@ export const updateRestaurantFood = async (
       restaurantConfig: true,
     },
     create: {
+      price: price ?? null,
       menu: {
         createMany: {
           data: menu.map((item) => {
@@ -77,6 +79,8 @@ export const updateRestaurantFood = async (
     },
     update: {
       updatedAt: new Date(),
+      // null when this week's page states no price, so last week's price is not shown
+      price: price ?? null,
       menu: {
         deleteMany: {
           restaurantId: restaurant.id,

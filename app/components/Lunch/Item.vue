@@ -52,6 +52,19 @@
           :food="weeklySpecial.food"
         />
       </UPageList>
+
+      <div
+        v-if="restaurant.price"
+        data-test="lunch-price"
+        class="pt-6"
+      >
+        <BaseText
+          as="p"
+          class="font-bold"
+        >
+          Pris: {{ restaurant.price }}
+        </BaseText>
+      </div>
     </div>
   </div>
 </template>

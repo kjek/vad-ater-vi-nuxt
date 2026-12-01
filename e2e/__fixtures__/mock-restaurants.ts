@@ -8,7 +8,8 @@ const restaurants: Restaurant[] = [
       { day: 'Måndag', food: 'Kebab pizza' },
       { day: 'Tisdag', food: 'Azteka' },
     ],
-    weeklySpecials: [],
+    weeklySpecials: [{ type: 'Veckans vegetariska', food: 'Pizza Funghi' }],
+    price: '129 kr',
   },
   {
     name: 'Sushi House',

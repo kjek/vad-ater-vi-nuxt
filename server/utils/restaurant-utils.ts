@@ -18,6 +18,7 @@ export const convertRestaurant = (
     name: restaurantModel.restaurantConfig?.name,
     menu: sortLunch(convertToLunchMenu(restaurantModel.menu)),
     weeklySpecials: convertToWeeklySpecials(restaurantModel.weeklySpecial),
+    ...(restaurantModel.price ? { price: restaurantModel.price } : {}),
   } as Restaurant;
 };
 

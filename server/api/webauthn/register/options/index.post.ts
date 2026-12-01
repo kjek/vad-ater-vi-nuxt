@@ -1,7 +1,4 @@
-import {
-  generateRegistrationOptions,
-  type AuthenticatorTransportFuture,
-} from '@simplewebauthn/server';
+import { generateRegistrationOptions } from '@simplewebauthn/server';
 import { prisma } from '~~/server/utils/prisma';
 import { getServerSession } from '#auth';
 import { setCookieIfValue } from '~~/server/helpers/cookie-helper';
@@ -29,7 +26,7 @@ export default defineEventHandler(async (event) => {
     attestationType: 'none',
     excludeCredentials: user?.passkeys.map((pk) => ({
       id: pk.id,
-      transports: pk.transports as AuthenticatorTransportFuture[],
+      transports: pk.transports,
     })),
     authenticatorSelection: {
       authenticatorAttachment: 'cross-platform', // YubiKey

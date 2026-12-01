@@ -1,7 +1,4 @@
-import {
-  generateAuthenticationOptions,
-  type AuthenticatorTransportFuture,
-} from '@simplewebauthn/server';
+import { generateAuthenticationOptions } from '@simplewebauthn/server';
 import { prisma } from '~~/server/utils/prisma';
 
 export default defineEventHandler(async (event) => {
@@ -18,7 +15,7 @@ export default defineEventHandler(async (event) => {
     rpID: process.env.RPID ?? 'localhost',
     allowCredentials: user.passkeys.map((pk) => ({
       id: pk.id,
-      transports: pk.transports as AuthenticatorTransportFuture[],
+      transports: pk.transports,
     })),
     userVerification: 'preferred',
   });

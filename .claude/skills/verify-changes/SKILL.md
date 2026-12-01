@@ -53,6 +53,13 @@ pnpm exec playwright test --project=chromium     # quick local pass
 pnpm exec playwright test                        # what CI runs
 ```
 
+Playwright stops the `pnpm dev` wrapper but can leave the `nuxt dev` child running on port 3000,
+and with `reuseExistingServer` the next run then tests that stale server. After a run, check
+`lsof -nP -iTCP:3000 -sTCP:LISTEN` and stop a leftover `nuxt dev` you started (check its start
+time, not just its name, so you never kill the user's own dev server).
+
+Firefox may time out at launch in sandboxed environments; that's the environment, not the app.
+
 E2E tests don't use the real DB. They stub the API with `page.route` using fixtures in `e2e/__fixtures__/`
 (`mockRestaurants`, `mockAuth`). Call both in `beforeEach` for new specs, and extend `mock-restaurants.ts`
 when you need more data. Select by role/visible Swedish text (`getByRole('button', { name: 'Tisdag' })`)

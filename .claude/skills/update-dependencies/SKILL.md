@@ -35,6 +35,14 @@ description: Add, remove, upgrade or audit npm packages in this project (pnpm), 
 | `unstorage` (dependency)                         | 1.x           | Only there to satisfy `nuxt-og-image`'s peer. unstorage's `latest` dist-tag is a 2.0 **beta**, which pnpm would otherwise auto-install.                                                                       |
 | `unimport` (resolution)                          | `4.1.1`       | See above.                                                                                                                                                                                                    |
 
+### Majors held back (as of 2026-12-01)
+
+| Package                     | Held at | Why                                                                                                                                                              |
+| --------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `prisma` / `@prisma/client` | 6.x     | v7 is a migration: `prisma.config.ts`, driver adapters, generator changes. `vercel-build` runs `migrate deploy` on production, so do it as its own planned task. |
+| `typescript`                | 5.x     | v7 is the native compiler with no JS API; `vue-tsc` (`nuxt typecheck`) can't use it despite its `>=5` peer range.                                                |
+| `@types/node`               | 24.x    | Must match the Node 24 runtime (Dockerfile).                                                                                                                     |
+
 ### Peer dependencies are the trap
 
 `autoInstallPeers` installs a missing peer at the **newest** version matching the range, or even
